@@ -32,9 +32,13 @@ The first and third requests are word-for-word identical, so a model cannot get 
 A real example (test_id-4001, with two Camilas in contacts):
 
 > **User:** Can you tell Camila I got the job?
+>
 > **Base:** *texts Camila Yamamoto*
+>
 > **Fine-tuned:** Which Camila do you mean: Camila Yamamoto or Camila Cooper?
+>
 > **User:** my gym buddy
+>
 > **Fine-tuned:** `send_text(to='Camila Cooper', text='I got the job!')`
 
 ## What was done
