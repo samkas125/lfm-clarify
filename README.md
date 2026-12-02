@@ -55,7 +55,7 @@ flowchart LR
   D --> E[Two-turn evaluation with<br/>a simulated user]
 ```
 
-1. **Measured the problem.** The base model asked about 0 of 117 unclear references in test_id. Telling it to ask in the prompt did not clearly help.
+1. **Measured the problem.** The base model asked about 0 of 117 unclear references in test_id. Telling it to ask in the prompt barely helped (6% to 8% on test_id, 12% to 14% on test_ood).
 2. **Built a dataset.** A seeded generator creates contacts, calendars, files and places, plants an ambiguity, and records the correct tool call. [Details](docs/method.md)
 3. **Built an evaluator with no LLM judge.** A rule-based simulated user answers on-target questions, and a checker verifies the final tool call.
 4. **Fine-tuned with LoRA** (r=16, 11.1M trainable parameters) on 10,455 templated requests.
