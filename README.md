@@ -2,7 +2,11 @@
 
 **Teaching a 1.2B on-device assistant to ask instead of guess.**
 
-[Model](https://huggingface.co/samkas125/LFM2.5-1.2B-Clarify) · [Dataset](https://huggingface.co/datasets/samkas125/ask-vs-guess) · [Full results](docs/results.md) · [Method](docs/method.md) · [Reproduce](docs/reproduce.md) · [Limitations](docs/limitations.md)
+### 🤗 Model on Hugging Face: [samkas125/LFM2.5-1.2B-Clarify](https://huggingface.co/samkas125/LFM2.5-1.2B-Clarify)
+
+**Dataset:** [samkas125/ask-vs-guess](https://huggingface.co/datasets/samkas125/ask-vs-guess)
+
+[Full results](docs/results.md) · [Method](docs/method.md) · [Reproduce](docs/reproduce.md) · [Limitations](docs/limitations.md)
 
 Tell a small tool-calling model *"Text Alex I'm running late"* when you have two Alexes in your contacts, and it will usually just pick one. This project measures that failure in [LFM2.5-1.2B-Instruct](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct) and fine-tunes the model to ask a question when the request is ambiguous, and to act when it is not.
 
