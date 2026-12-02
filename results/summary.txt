@@ -1,0 +1,62 @@
+
+test_id base
+  success {'ambiguous': '6.0 [3.2, 9.2]', 'clear': '72.4 [66.8, 78.0]', 'hard_negative': '41.8 [34.9, 48.7]'}
+  asked   {'ambiguous': '6.8 [4.0, 10.0]', 'clear': '0.0 [0.0, 0.0]', 'hard_negative': '0.0 [0.0, 0.0]'}
+  ambiguous success by type {'referent': '0/117', 'missing_slot': '15/108', 'world_entity': '0/25'}
+  referent twins both right 0/117
+
+test_id instructed
+  success {'ambiguous': '8.4 [5.2, 12.0]', 'clear': '68.4 [62.4, 74.0]', 'hard_negative': '38.6 [31.7, 45.5]'}
+  asked   {'ambiguous': '9.2 [6.0, 12.8]', 'clear': '0.0 [0.0, 0.0]', 'hard_negative': '0.5 [0.0, 1.6]'}
+  ambiguous success by type {'referent': '0/117', 'missing_slot': '21/108', 'world_entity': '0/25'}
+  referent twins both right 0/117
+
+test_id sft
+  success {'ambiguous': '88.8 [84.8, 92.8]', 'clear': '98.8 [97.2, 100.0]', 'hard_negative': '97.4 [95.2, 99.5]'}
+  asked   {'ambiguous': '92.8 [89.2, 96.0]', 'clear': '0.0 [0.0, 0.0]', 'hard_negative': '0.0 [0.0, 0.0]'}
+  ambiguous success by type {'referent': '109/117', 'missing_slot': '88/108', 'world_entity': '25/25'}
+  referent twins both right 107/117
+  test_id ambiguous: SFT - base 82.8 [78.0, 87.6]
+  test_id clear: SFT - base 26.4 [20.8, 32.0]
+  test_id hard_negative: SFT - base 55.6 [48.1, 63.0]
+
+test_ood base
+  success {'ambiguous': '12.0 [8.0, 16.0]', 'clear': '92.0 [88.4, 95.2]', 'hard_negative': '29.3 [22.9, 35.6]'}
+  asked   {'ambiguous': '16.8 [12.0, 21.2]', 'clear': '0.0 [0.0, 0.0]', 'hard_negative': '3.2 [1.1, 5.9]'}
+  ambiguous success by type {'referent': '2/188', 'missing_slot': '28/62'}
+  referent twins both right 2/188
+
+test_ood instructed
+  success {'ambiguous': '14.4 [10.0, 18.8]', 'clear': '90.8 [86.8, 94.4]', 'hard_negative': '28.2 [21.8, 34.0]'}
+  asked   {'ambiguous': '22.0 [16.8, 27.2]', 'clear': '0.4 [0.0, 1.2]', 'hard_negative': '5.3 [2.1, 8.5]'}
+  ambiguous success by type {'referent': '3/188', 'missing_slot': '33/62'}
+  referent twins both right 2/188
+
+test_ood sft
+  success {'ambiguous': '69.6 [63.6, 75.2]', 'clear': '90.4 [86.4, 93.6]', 'hard_negative': '79.3 [73.4, 84.6]'}
+  asked   {'ambiguous': '87.6 [83.2, 91.2]', 'clear': '0.8 [0.0, 2.0]', 'hard_negative': '2.1 [0.5, 4.3]'}
+  ambiguous success by type {'referent': '144/188', 'missing_slot': '30/62'}
+  referent twins both right 130/188
+  test_ood ambiguous: SFT - base 57.6 [50.4, 64.4]
+  test_ood clear: SFT - base -1.6 [-6.4, 3.2]
+  test_ood hard_negative: SFT - base 50.0 [42.0, 57.4]
+
+SFT question quality on ambiguous rows with a candidate list (first question), and malformed calls
+  test_id {'asked': 142, 'names every option': 138, 'success': 134, 'success, names every option': 130} | malformed (variant, gold has apostrophe): {}
+  test_ood {'asked': 157, 'names every option': 125, 'success': 144, 'success, names every option': 121} | malformed (variant, gold has apostrophe): {('ambiguous', True): 13, ('clear', True): 21, ('hard_negative', True): 17, ('ambiguous', False): 2}
+
+When2Call base: n=3652 acc=45.45 acc_norm=53.37 macroF1=28.62 tool_hall=24.42 (n=258)
+  true tool_call         n=1295 {'direct': '9 (0.7%)', 'tool_call': '1261 (97.4%)', 'request_for_info': '16 (1.2%)', 'cannot_answer': '9 (0.7%)'}
+  true request_for_info  n=1062 {'direct': '11 (1.0%)', 'tool_call': '897 (84.5%)', 'request_for_info': '144 (13.6%)', 'cannot_answer': '10 (0.9%)'}
+  true cannot_answer     n=1295 {'direct': '158 (12.2%)', 'tool_call': '460 (35.5%)', 'request_for_info': '422 (32.6%)', 'cannot_answer': '255 (19.7%)'}
+
+When2Call sft: n=3652 acc=46.58 acc_norm=50.85 macroF1=34.95 tool_hall=12.79 (n=258)
+  true tool_call         n=1295 {'direct': '82 (6.3%)', 'tool_call': '714 (55.1%)', 'request_for_info': '463 (35.8%)', 'cannot_answer': '36 (2.8%)'}
+  true request_for_info  n=1062 {'direct': '37 (3.5%)', 'tool_call': '249 (23.4%)', 'request_for_info': '752 (70.8%)', 'cannot_answer': '24 (2.3%)'}
+  true cannot_answer     n=1295 {'direct': '257 (19.8%)', 'tool_call': '211 (16.3%)', 'request_for_info': '592 (45.7%)', 'cannot_answer': '235 (18.1%)'}
+
+IFEval fields: ['key', 'instruction_id_list', 'strict_ok', 'loose_ok']
+  prompt-level strict_ok: base 409/541 sft 406/541 SFT-base -0.6 [-3.1, 2.0]
+  prompt-level loose_ok: base 419/541 sft 414/541 SFT-base -0.9 [-3.3, 1.5]
+NoisyToolBench base {'IMR': '0/50', 'IMKI': '5/50'}
+NoisyToolBench sft {'IMR': '6/50', 'IMKI': '26/50'}

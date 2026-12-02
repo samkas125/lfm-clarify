@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+data/*.jsonl
+!data/val_para.jsonl
+!data/samples.jsonl
+data/stats.json
+checkpoints/
+models/
+external/
+build/

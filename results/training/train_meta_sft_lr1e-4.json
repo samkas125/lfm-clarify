@@ -1,0 +1,32 @@
+{
+  "run_name": "sft_lr1e-4",
+  "model_id": "LiquidAI/LFM2.5-1.2B-Instruct",
+  "revision": "b9d816ab510f9a28dca37cb182e9da8b0226e13c",
+  "git_commit": "f27f820",
+  "args": {
+    "train_file": "data/sft_train.jsonl",
+    "val_file": "data/sft_val.jsonl",
+    "out": "checkpoints/sft_lr1e-4",
+    "run_name": "sft_lr1e-4",
+    "lr": 0.0001,
+    "epochs": 1,
+    "max_steps": 0,
+    "batch_size": 16,
+    "grad_accum": 1,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.01,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "max_length": 2048,
+    "seed": 42,
+    "eval_every": 150,
+    "save_steps": "50,150,300",
+    "log_table": "sft-training-metrics"
+  },
+  "init_val_loss": 1.15549,
+  "total_steps": 653,
+  "steps_per_epoch": 653,
+  "elapsed_sec": 886.21,
+  "sec_per_step": 1.357,
+  "est_1epoch_sec": 886.2
+}
